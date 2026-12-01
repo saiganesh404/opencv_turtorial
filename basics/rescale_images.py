@@ -1,5 +1,10 @@
 import cv2
 
+def change_res(capture, width, height):
+    capture.set(3, width)
+    capture.set(4, height)
+    
+
 def rescale_image(image, scale):
     height = int(image.shape[0] * scale)
     width = int(image.shape[1] * scale)
@@ -10,7 +15,7 @@ capture = cv2.VideoCapture("resources/videos/dog.mp4")
 
 while True:
     isTrue, frame = capture.read()
-    frame_resized = rescale_image(frame, 0.5)
+    frame_resized = rescale_image(frame, 0.2)
     
     cv2.imshow("dog_rescaled", frame_resized)
     cv2.imshow("dog", frame)
